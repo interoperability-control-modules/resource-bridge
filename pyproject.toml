@@ -24,6 +24,13 @@ dependencies = [
     "interop-cm-lib-resources[volttron]>=1.1.0",
 ]
 
+[project.optional-dependencies]
+# e2e: tests/test_e2e_matrix.py runs the interoperability service's matrix (presentation_service.testing, the service's
+# e2e extra; volttron-testing for the matrix plugin's waits), in bus mode with the Message Bus Adapter. The matrix
+# also needs the modular driver stack (the Modbus, DNP3 and IEEE 2030.5 interfaces and proxies), which is not listed.
+e2e = ["interop-cm-presentation-service[e2e]>=1.0.0", "volttron-testing>0.5.1rc4",
+       "interop-cm-message-bus-adapter>=1.0.0"]
+
 [project.scripts]
 interop-cm-resource-bridge = "resource_bridge.agent:main"
 

@@ -148,10 +148,11 @@ still missing later are asked for again, backing off from 1 s to 60 s.
 ## Tests
 
 `pytest tests` runs the unit tests (VOLTTRON stubbed). `tests/test_e2e_matrix.py` runs the
-interoperability service's end-to-end matrix with this agent doing the writes for every
-device-to-device path, and once more with OpenFMB on the VOLTTRON bus (this agent's bus ends plus the
-Message Bus Adapter in relay mode) carrying the OpenFMB paths; it needs the modular driver stack and the Modbus, DNP3 and 2030.5 proxies
-importable and is skipped otherwise.
+interoperability service's end-to-end matrix (`presentation_service.testing`, the `e2e` extra) with this agent
+doing the writes for every device-to-device path, and once more with OpenFMB on the VOLTTRON bus (this
+agent's bus ends plus the Message Bus Adapter in relay mode) carrying the OpenFMB paths, one test per path;
+it needs the service, the modular driver stack and the Modbus, DNP3 and 2030.5 proxies installed and is
+skipped otherwise.
 
 The `statistics` RPC reports, per bridge, messages received, transform errors, writes and publishes, points
 written, skipped (the target already held the value) and refused, the times of the last message, write and
